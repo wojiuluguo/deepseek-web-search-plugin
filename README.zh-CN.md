@@ -37,20 +37,20 @@ OpenClaw Skill：让 DeepSeek 模型能搜索、会搜索、并且"该搜就搜"
 仓库为纯文本代码 + 一张吉祥物图（约 240KB），无其他大件；Chromium 等真正的大依赖由安装脚本从官方源安装。
 
 ```bash
-git clone https://github.com/wojiuluguo/deepseek-web-search-plugin.git
-cd deepseek-web-search-plugin
+git clone https://github.com/wojiuluguo/dsh-web-search-plugin.git
+cd dsh-web-search-plugin
 python install_dependencies.py     # Windows 可直接双击 install_deps.bat
 ```
 
 **AI Agent 一键部署**（OpenClaw / 其他 agent 直接执行）：
 
 ```bash
-git clone --depth 1 https://github.com/wojiuluguo/deepseek-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
+git clone --depth 1 https://github.com/wojiuluguo/dsh-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
 ```
 
 `--depth 1` 只拉最新提交，克隆更快。装完 `openclaw skills list` 应能看到 `deepseek-web-search`，AI 入口读 [SKILL.md](SKILL.md)。
 
-> 国内 GitHub 慢时可换加速镜像：`git clone --depth 1 https://ghproxy.net/https://github.com/wojiuluguo/deepseek-web-search-plugin.git`
+> 国内 GitHub 慢时可换加速镜像：`git clone --depth 1 https://ghproxy.net/https://github.com/wojiuluguo/dsh-web-search-plugin.git`
 
 ## 快速用法
 
@@ -171,7 +171,7 @@ $env:SEARXNG_BASE_URL = "http://127.0.0.1:8080"
 ## 目录结构
 
 ```text
-deepseek-web-search-plugin/
+dsh-web-search-plugin/
 ├── SKILL.md                 # OpenClaw 技能说明（模型会读取）
 ├── README.md                # 英文说明（默认）
 ├── README.zh-CN.md          # 中文说明（本文件）

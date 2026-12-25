@@ -1,4 +1,4 @@
-# Skill 经验库索引（deepseek-web-search-plugin 主项目）
+# Skill 经验库索引（dsh-web-search-plugin 主项目）
 
 > 本文件夹是主项目的**经验与技能库**，与子项目 `search-api-service/skill/` 结为姊妹库、结构同构。
 > 分三库：**主项目经验（原文）／子项目经验（原文，一字不动）／双方融合经验（提纯合并）**。

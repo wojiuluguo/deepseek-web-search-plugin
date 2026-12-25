@@ -1,6 +1,6 @@
 # 给 AI 一双眼睛、一双手,和一个不会说谎的下载器
 
-> 本文是 deepseek-web-search-plugin 的项目文章——讲它为什么存在、如何思考、以及这段时间踩过的坑。工具文档见 [SKILL.md](SKILL.md) 与 [README](README.zh-CN.md)。
+> 本文是 dsh-web-search-plugin 的项目文章——讲它为什么存在、如何思考、以及这段时间踩过的坑。工具文档见 [SKILL.md](SKILL.md) 与 [README](README.zh-CN.md)。
 
 ## 起点:一个很朴素的不满
 

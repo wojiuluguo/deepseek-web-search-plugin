@@ -20,7 +20,7 @@
    - **必须只写本版自己的变化**——每个版本都要重新写，不得复用/拼贴旧版文字；
    - **把对用户有用的内容放前面**：新能力、修了什么痛点、实测数据；裁决细节、搁置记录往后放。
 3. **打包 ZIP（git archive，只装必要内容）**：
-   - 用 `git archive HEAD -o dist/deepseek-web-search-plugin-vX.Y.Z.zip`（只打 git 跟踪文件，天然排除 .gitignore 内容）；
+   - 用 `git archive HEAD -o dist/dsh-web-search-plugin-vX.Y.Z.zip`（只打 git 跟踪文件，天然排除 .gitignore 内容）；
    - 打包前 `git ls-files` 审一遍清单，确认无测试产物、缓存、临时文件、压测数据混入；
    - zip 里应有：源码、SKILL.md、双语 README、双语 CHANGELOG、LICENSE（协议全文）、安装脚本、package.json、requirements.txt、吉祥物图。
 4. **推送 + Release**：commit → push → `gh release create vX.Y.Z`（Notes 第 2 步产物）→ 上传 zip 附件。

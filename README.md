@@ -37,15 +37,15 @@ Default search engines: Bing, Sogou, 360, Baidu (China-first); DuckDuckGo only f
 The repo is plain-text code plus one mascot image (~240KB); heavy dependencies like Chromium are installed from official sources by the setup script.
 
 ```bash
-git clone https://github.com/wojiuluguo/deepseek-web-search-plugin.git
-cd deepseek-web-search-plugin
+git clone https://github.com/wojiuluguo/dsh-web-search-plugin.git
+cd dsh-web-search-plugin
 python install_dependencies.py     # Windows: double-click install_deps.bat
 ```
 
 **One-command AI Agent deployment** (OpenClaw / any agent):
 
 ```bash
-git clone --depth 1 https://github.com/wojiuluguo/deepseek-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
+git clone --depth 1 https://github.com/wojiuluguo/dsh-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
 ```
 
 `--depth 1` fetches only the latest commit for faster cloning. Verify with `openclaw skills list` — you should see `deepseek-web-search`. The AI-facing entry point is [SKILL.md](SKILL.md).
@@ -169,7 +169,7 @@ When set, the corresponding API is preferred, with keyless engines as fallback. 
 ## Directory Structure
 
 ```text
-deepseek-web-search-plugin/
+dsh-web-search-plugin/
 ├── SKILL.md                 # OpenClaw skill manifest (read by the model)
 ├── README.md                # English docs (this file, default)
 ├── README.zh-CN.md          # Chinese docs
