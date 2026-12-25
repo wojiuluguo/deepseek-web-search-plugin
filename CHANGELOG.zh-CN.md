@@ -6,7 +6,8 @@
 ## 版本时间轴
 
 ```text
-                     ┌─ 10月 ─● v1.25.4  当前版本（2026-10-25）
+                     ┌─ 12月 ─● v1.25.5  当前版本（2026-12-25）
+                     ├─ 10月 ─● v1.25.4  S6 同步
                      │        ○ v1.25.3  旧功能全量回归
                      │        ○ v1.25.2  同步裁决 + 隐形字符净化
                      │        ○ v1.25.1  外部审计裁决
@@ -28,6 +29,7 @@
 ```
 
 ```text
+ v1.25.5 ●━ 12月   许可证 MIT → MITNC-1.0 · 元数据与文档同步
  v1.25.4 ●━ 10月   BUGS.md S6 同步：子进程 UTF-8 环境（GBK 管道崩溃修复）
  v1.25.3 ●━ 10月   全量实测回归：--assemble 崩溃修复（从未可用） · safe 报错修复
  v1.25.2 ●━ 10月   同步裁决：ok 绑定 returncode · 隐形字符净化
@@ -50,6 +52,12 @@
 ```
 
 ## 分月索引
+
+### 2026 年 12 月
+
+| 版本 | 日期 | 类型 | 一句话摘要 |
+|---|---|---|---|
+| v1.25.5 | 12-25 | 维护·许可 | 许可证由 MIT 更换为 MIT + NO CLAUDE（MITNC-1.0），明确排除 Anthropic 及其关联方；同步 package / SKILL / 双语 README / 双语 CHANGELOG / ARTICLE / RELEASE 打包清单；新增许可元数据回归，套件 12 文件全绿；运行时代码未改 |
 
 ### 2026 年 10 月
 
@@ -97,6 +105,15 @@
 | v1.12.4 | 08-22 | 修复 | 视觉会话全面修复 + 12 项关键 bug（含未单独发版的 v1.12.2~3 内部迭代） |
 
 ## 详细记录
+
+### v1.25.5（2026-12-25）
+
+维护轮：项目自 2026-10-25 的 v1.25.4 后未再更新，本轮做许可证迁移与元数据收口；**运行时代码未改**。
+
+- **许可证：MIT → MIT + NO CLAUDE（MITNC-1.0）**——根 [LICENSE](LICENSE) 全文逐字采用上游冻结的 v1.0 原文（[the-shop/mitnc](https://github.com/the-shop/mitnc) 的 `versions/MITNC-1.0/LICENSE`），仅按上游说明把版权行改为 `Copyright (c) 2026 wojiuluguo`。该许可对除 Anthropic, PBC 及其关联方等“被排除方（Excluded Party）”之外的所有人保留 MIT 式权利；被排除方不获得任何权利，不得复制、训练、评测、蒸馏或作任何其他用途。这是 source-available（源码可用），**不是 OSI 批准的开源许可**，GitHub 会显示 `Other`。
+ - **为什么是 1.0 而不是上游最新的 1.1**——上游 main 已更新为 MITNC-1.1（MIT + No Capture），不再点名 Anthropic，改为基于行为的排除规则（例如公开模型限制合法科研，却让内部或特权模型免于该限制；或仅向受邀、特选伙伴提供前沿能力而不向公众平等开放；连续 30 天公开可验证地纠正后恢复权利）。本项目要的是对 Anthropic 的明确排除，因此保留 1.0 原文；SPDX：`LicenseRef-MITNC-1.0`。
+- **元数据与文档同步**——`package.json` 的 `license` 改为 `SEE LICENSE IN LICENSE`（npm 自定义许可的写法）；`SKILL.md` frontmatter 的 `license` 改为 `LicenseRef-MITNC-1.0`；双语 README 的 License 段与项目文章 `ARTICLE.md` 的协议说明同步；双语 CHANGELOG 补本月条目；`RELEASE.md` 的打包清单补上 `LICENSE`。
+- **新增回归**——`tests/test_license_metadata.py` 离线校验许可证原文标识与 Anthropic 排除条款、版权行，以及 package / SKILL / 双语 README 的元数据一致性；套件 **12 文件全绿**。
 
 ### v1.25.4（2026-10-25）
 

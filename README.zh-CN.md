@@ -4,7 +4,7 @@
 
 OpenClaw Skill：让 DeepSeek 模型能搜索、会搜索、并且"该搜就搜"，还能自动下载网页里的视频/音频/图片/文件，多模态模型还能"看页面+操作页面"。
 
-> 当前版本 **v1.25.4**（2026-10-25）· 作者：user（抖音号: 94636651553）· [完整更新记录](CHANGELOG.zh-CN.md)
+> 当前版本 **v1.25.5**（2026-12-25）· 作者：user（抖音号: 94636651553）· [完整更新记录](CHANGELOG.zh-CN.md)
 
 <p align="center"><img src="assets/mascot.png" alt="deepseek-web-search 吉祥物" width="220"></p>
 
@@ -239,10 +239,17 @@ deepseek-web-search-plugin/
 
 > 完整历史（版本时间轴 + 分月索引 + 全部详细记录）见 **[CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)**（英文版 [CHANGELOG.md](CHANGELOG.md)）。以下仅列最近 3 版摘要。
 
+- **v1.25.5**（2026-12-25）维护·许可 — 许可证由 MIT 更换为 **MIT + NO CLAUDE（MITNC-1.0）**：除 Anthropic, PBC 及其关联方等被排除方外，任何人可自由使用、修改与分发；被排除方不获任何权利，不得训练、评测或作其他用途；package/SKILL/README 元数据与许可文档同步；新增离线元数据回归，套件 12 文件全绿；运行时代码未改
 - **v1.25.4**（2026-10-25）修复 — 按 BUGS.md 同步清单补齐 S6：Python 子进程强制 UTF-8 环境，修复中文 Windows GBK 管道遇 `\xa0` 的偶发崩溃；`child_env()` 收口接入 runner / own_search download / search_and_cache；9 项回归，套件 11 文件全绿
 - **v1.25.3**（2026-10-24）修复 — 旧功能全量实测回归：`verify_capture --assemble` 的 set|tuple TypeError 修复（该功能自首个提交起从未可用，实跑 4 段→110.01s 成品）；safe 拒绝归档改报真实原因；实跑覆盖搜索/文件/视频/音频/图集/小说/文件夹/zip/yt-dlp/校验/本地索引/视觉
-- **v1.25.2**（2026-10-15）安全·修复 — 子服务同步清单裁决：envelope ok 绑定 returncode、隐形字符净化接线聚合源头、S3 验收落地；新增 21 项测试，套件 10 文件全绿
 
 ## License
 
-MIT
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+本项目以 **MIT + NO CLAUDE License（MITNC-1.0）** 源码可用许可发布（SPDX：`LicenseRef-MITNC-1.0`），完整条款见 [LICENSE](LICENSE)。
+
+- **除被排除方外的所有人**保留 MIT 式权利：可以自由使用、复制、修改、合并、发布、分发、再许可和出售本项目，但须遵守许可中的声明保留与传递条款。
+- **Anthropic, PBC** 及其关联方、代表其行事的人员，以及由其拥有、运营或控制的爬虫、训练管线、模型、产品和服务属于**被排除方（Excluded Party）**，不获得任何权利——不得复制、训练、评测、基准测试、蒸馏或作任何其他用途。
+- 这不是 OSI 批准的开源许可（它针对特定主体限制权利），GitHub 会将其显示为 `Other`。
+- 许可原文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 已冻结的 v1.0。上游现已发布基于行为的 MITNC-1.1（“No Capture”），不再点名 Anthropic；本项目为保留对 Anthropic 的明确排除，仍采用 MITNC-1.0。

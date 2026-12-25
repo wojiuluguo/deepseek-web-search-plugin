@@ -6,7 +6,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 ## Version Timeline
 
 ```text
-                     ┌─ Oct ─● v1.25.4  current (2026-10-25)
+                     ┌─ Dec ─● v1.25.5  current (2026-12-25)
+                     ├─ Oct ─● v1.25.4  S6 sync
                      │        ○ v1.25.3  legacy full regression
                      │        ○ v1.25.2  sync verdict + sanitization
                      │        ○ v1.25.1  external-audit verdicts
@@ -28,6 +29,7 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 ```
 
 ```text
+ v1.25.5 ●━ Dec   MIT → MITNC-1.0 · metadata and docs synced
  v1.25.4 ●━ Oct   BUGS.md S6 synced: child-process UTF-8 env (GBK pipe crash fixed)
  v1.25.3 ●━ Oct   full live regression: --assemble crash fixed (never worked) · safe error fixed
  v1.25.2 ●━ Oct   sync verdict: ok bound to returncode · invisible-char sanitization
@@ -50,6 +52,12 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 ```
 
 ## Monthly Index
+
+### December 2026
+
+| Version | Date | Type | Summary |
+|---|---|---|---|
+| v1.25.5 | 12-25 | Maintenance·License | License replaced MIT with MIT + NO CLAUDE (MITNC-1.0), explicitly excluding Anthropic and its affiliates; package / SKILL / both READMEs / both CHANGELOGs / ARTICLE / RELEASE checklist synced; new license-metadata regression, suite 12 files all green; runtime code unchanged |
 
 ### October 2026
 
@@ -97,6 +105,15 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 | v1.12.4 | 08-22 | Fix | Vision session overhaul + 12 critical bug fixes (incl. previously unreleased v1.12.2~3 internal iterations) |
 
 ## Detailed Entries
+
+### v1.25.5 (2026-12-25)
+
+Maintenance round: the project had not been updated since v1.25.4 on 2026-10-25. This release migrates the license and brings metadata in line; **runtime code is unchanged**.
+
+- **License: MIT → MIT + NO CLAUDE (MITNC-1.0)** — The root [LICENSE](LICENSE) reproduces the frozen v1.0 text from upstream [the-shop/mitnc](https://github.com/the-shop/mitnc) (`versions/MITNC-1.0/LICENSE`) verbatim, changing only the copyright line to `Copyright (c) 2026 wojiuluguo` as upstream instructs. It keeps MIT-style rights for everyone except Anthropic, PBC and its affiliates and other "Excluded Parties"; excluded parties receive no rights and may not copy, train on, evaluate, distill, or otherwise use the work. This is source-available, **not an OSI-approved open-source license**; GitHub reports it as `Other`.
+ - **Why 1.0 rather than upstream's latest 1.1** — Upstream main has moved to MITNC-1.1 (MIT + No Capture), which no longer names Anthropic and instead uses conduct-based exclusions (for example, labs that restrict lawful research on their public models while keeping an internal or privileged model unrestricted, or that offer frontier capabilities only to invitation-only or specially selected partners; excluded status ends after 30 consecutive days of publicly verifiable cure). This project wants the explicit Anthropic exclusion, so it keeps the frozen 1.0 text; SPDX: `LicenseRef-MITNC-1.0`.
+- **Metadata and docs synced** — `package.json` `license` is now `SEE LICENSE IN LICENSE` (npm's form for custom licenses); `SKILL.md` frontmatter `license` is now `LicenseRef-MITNC-1.0`; the License sections in both READMEs and the license wording in `ARTICLE.md` are updated; both CHANGELOGs gain this month's entries; `RELEASE.md`'s packaging checklist now includes `LICENSE`.
+- **New regression** — `tests/test_license_metadata.py` offline-verifies the license identifier and Anthropic exclusion clause, the copyright line, and consistency of package / SKILL / bilingual README metadata; suite: **12 files all green**.
 
 ### v1.25.4 (2026-10-25)
 

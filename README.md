@@ -4,7 +4,7 @@ English | **[中文](README.zh-CN.md)**
 
 An [OpenClaw](https://github.com/openclaw) skill that gives DeepSeek real web search **and** an auto-save browser that downloads videos/audio/images/files from any webpage it opens — plus a vision mode for multimodal models (see a page, operate a page).
 
-> Current version **v1.25.4** (2026-10-25) · Author: user (Douyin ID: 94636651553) · [Changelog](CHANGELOG.md)
+> Current version **v1.25.5** (2026-12-25) · Author: user (Douyin ID: 94636651553) · [Changelog](CHANGELOG.md)
 
 <p align="center"><img src="assets/mascot.png" alt="deepseek-web-search mascot" width="220"></p>
 
@@ -237,10 +237,17 @@ deepseek-web-search-plugin/
 
 > Full history (version timeline + monthly index + all detailed entries) in **[CHANGELOG.md](CHANGELOG.md)** (entries written in Chinese). Recent 3 releases:
 
+- **v1.25.5** (2026-12-25) maintenance/license — License replaced MIT with **MIT + NO CLAUDE (MITNC-1.0)**: everyone except Anthropic, PBC and its affiliates may use/modify/distribute the work, while those excluded parties get no rights, including training or evaluation; package/SKILL/README metadata and license docs synced; new offline metadata regression, suite 12 files all green; runtime code unchanged
 - **v1.25.4** (2026-10-25) fix — BUGS.md S6 synced: Python child processes forced to UTF-8 (`PYTHONIOENCODING`/`PYTHONUTF8`), fixing the intermittent GBK-pipe crash on `\xa0`; shared `child_env()` wired into runner / own_search download / search_and_cache; 9 regression checks, suite 11 files all green
 - **v1.25.3** (2026-10-24) fix — full live regression of legacy features: `verify_capture --assemble` set|tuple TypeError fixed (never worked since the first commit; 4 segments now assemble into a 110.01s verified file); safe-mode rejections report the real cause; live matrix covered search / files / video / audio / galleries / novels / folders / zip / yt-dlp / verify / local index / vision
-- **v1.25.2** (2026-10-15) security/fix — sub-service sync-list verdict: envelope `ok` bound to returncode, invisible-character sanitization wired at the aggregation source, S3 acceptance landed; 21 new tests, suite 10 files all green
 
 ## License
 
-MIT
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+This project is source-available under the **MIT + NO CLAUDE License (MITNC-1.0)** (SPDX: `LicenseRef-MITNC-1.0`). The full terms are in [LICENSE](LICENSE).
+
+- **Everyone else** keeps MIT-style rights: use, copy, modify, merge, publish, distribute, sublicense, and sell the work, subject to the license notice and flow-down terms.
+- **Anthropic, PBC**, its affiliates, anyone acting on its behalf, and its crawlers, training pipelines, models, products and services are **Excluded Parties** and receive no rights — no copying, training, evaluation, benchmarking, distillation, or any other use.
+- This is **not OSI-approved open source** because it restricts rights for specific parties; GitHub reports it under `Other`.
+- License text: [the-shop/mitnc](https://github.com/the-shop/mitnc), frozen v1.0. Upstream now publishes MITNC-1.1 ("No Capture"), a conduct-based license that no longer names Anthropic; this repository deliberately keeps MITNC-1.0 for the explicit Anthropic exclusion.
