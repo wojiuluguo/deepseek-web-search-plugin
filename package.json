@@ -1,7 +1,7 @@
 {
   "name": "deepseek-web-search",
-  "version": "1.25.5",
-  "description": "DeepSeek 联网搜索技能：Playwright 真实浏览器模拟 + 轻量多引擎搜索 + 自动保存型浏览器下载、免 API Key、强制引用来源。",
+  "version": "1.25.6",
+  "description": "DSH（DeepSeek Harness）生态的第三方联网搜索技能：Playwright 真实浏览器模拟 + 轻量多引擎搜索 + 自动保存型浏览器下载、免 API Key、强制引用来源。",
   "main": "scripts/search.py",
   "scripts": {
     "install": "python install_dependencies.py",
@@ -18,6 +18,9 @@
   "keywords": [
     "openclaw",
     "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
     "web-search",
     "search",
     "联网搜索"

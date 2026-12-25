@@ -1,12 +1,12 @@
-# deepseek-web-search
+# dsh-web-search-plugin
 
 **[English](README.md)** | 中文
 
-OpenClaw Skill：让 DeepSeek 模型能搜索、会搜索、并且"该搜就搜"，还能自动下载网页里的视频/音频/图片/文件，多模态模型还能"看页面+操作页面"。
+DSH（DeepSeek Harness）生态里的第三方 Agent 技能与 Python 工具包：让模型能搜索、会搜索、并且"该搜就搜"，还能自动下载网页里的视频/音频/图片/文件，多模态模型还能"看页面+操作页面"。同一套技能接口也兼容 OpenClaw 风格的技能宿主；这是独立社区项目，不是 DSH 官方内置插件。
 
-> 当前版本 **v1.25.5**（2026-12-25）· 作者：user（抖音号: 94636651553）· [完整更新记录](CHANGELOG.zh-CN.md)
+> 当前版本 **v1.25.6**（2026-12-25）· 作者：user（抖音号: 94636651553）· [完整更新记录](CHANGELOG.zh-CN.md)
 
-<p align="center"><img src="assets/mascot.png" alt="deepseek-web-search 吉祥物" width="220"></p>
+<p align="center"><img src="assets/mascot.png" alt="dsh-web-search-plugin 吉祥物" width="220"></p>
 
 ## 功能总览
 
@@ -42,13 +42,13 @@ cd dsh-web-search-plugin
 python install_dependencies.py     # Windows 可直接双击 install_deps.bat
 ```
 
-**AI Agent 一键部署**（OpenClaw / 其他 agent 直接执行）：
+**兼容 OpenClaw 的旧技能标识一键部署**（使用兼容技能标识 `deepseek-web-search`）：
 
 ```bash
 git clone --depth 1 https://github.com/wojiuluguo/dsh-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
 ```
 
-`--depth 1` 只拉最新提交，克隆更快。装完 `openclaw skills list` 应能看到 `deepseek-web-search`，AI 入口读 [SKILL.md](SKILL.md)。
+`--depth 1` 只拉最新提交，克隆更快。装完 `openclaw skills list` 应能看到兼容技能标识 `deepseek-web-search`，AI 入口读 [SKILL.md](SKILL.md)。使用 DSH 时请注意：装好 Python 工具包并不等于安装了 DSH 插件包；请按上面的标准方式获取工具包，并按你的 DSH profile 的插件安装流程安装包装层。
 
 > 国内 GitHub 慢时可换加速镜像：`git clone --depth 1 https://ghproxy.net/https://github.com/wojiuluguo/dsh-web-search-plugin.git`
 
@@ -68,8 +68,8 @@ python scripts/search_browser.py --query "anything" --brief --json
 python scripts/smart_search.py --query "transformer 论文" --json
 
 # 交叉验证（3 引擎） / 超大搜索（全引擎并行）
-python scripts/cross_search.py --query "OpenClaw" --json
-python scripts/cross_search.py --query "OpenClaw" --mega --copies 3 --rounds 2 --json
+python scripts/cross_search.py --query "DeepSeek Harness" --json
+python scripts/cross_search.py --query "DeepSeek Harness" --mega --copies 3 --rounds 2 --json
 
 # 打开网页自动保存视频（抖音/B站等）
 python scripts/auto_save_browser.py --url "https://v.douyin.com/xxxx" --json
@@ -100,8 +100,8 @@ python scripts/auto_save_browser.py --url "文章或目录页" --media-type text
 
 # 本地搜索引擎：抓取 → 索引 → 搜索
 python scripts/own_search.py crawl --url "https://example.com"
-python scripts/own_search.py seed --query "OpenClaw" --max-results 5
-python scripts/own_search.py search --query "OpenClaw" --json
+python scripts/own_search.py seed --query "DeepSeek Harness" --max-results 5
+python scripts/own_search.py search --query "DeepSeek Harness" --json
 
 # 校验抓包产物（真解码时长 + 虚标检测）
 python scripts/verify_capture.py --dir "downloads/cache/xxx"
@@ -172,7 +172,7 @@ $env:SEARXNG_BASE_URL = "http://127.0.0.1:8080"
 
 ```text
 dsh-web-search-plugin/
-├── SKILL.md                 # OpenClaw 技能说明（模型会读取）
+├── SKILL.md                 # Agent 技能清单（模型读取；frontmatter 保留兼容标识）
 ├── README.md                # 英文说明（默认）
 ├── README.zh-CN.md          # 中文说明（本文件）
 ├── CHANGELOG.md             # 完整更新记录（英文版）
@@ -239,9 +239,9 @@ dsh-web-search-plugin/
 
 > 完整历史（版本时间轴 + 分月索引 + 全部详细记录）见 **[CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md)**（英文版 [CHANGELOG.md](CHANGELOG.md)）。以下仅列最近 3 版摘要。
 
+- **v1.25.6**（2026-12-25）文档·维护 — 完成公开文档的 DSH 改名：双语 README 的标题、简介、吉祥物替代文本、目录说明与示例，以及 SKILL.md 的可见标题和宿主措辞，均改为 DSH（DeepSeek Harness）命名；package/SKILL 元数据保留旧 `deepseek-web-search` 标识以兼容已安装宿主；skill/01–02 历史原文保持不动；扩充元数据回归；运行时代码未改
 - **v1.25.5**（2026-12-25）维护·许可 — 许可证由 MIT 更换为 **MIT + NO CLAUDE（MITNC-1.0）**：除 Anthropic, PBC 及其关联方等被排除方外，任何人可自由使用、修改与分发；被排除方不获任何权利，不得训练、评测或作其他用途；package/SKILL/README 元数据与许可文档同步；新增离线元数据回归，套件 12 文件全绿；运行时代码未改
 - **v1.25.4**（2026-10-25）修复 — 按 BUGS.md 同步清单补齐 S6：Python 子进程强制 UTF-8 环境，修复中文 Windows GBK 管道遇 `\xa0` 的偶发崩溃；`child_env()` 收口接入 runner / own_search download / search_and_cache；9 项回归，套件 11 文件全绿
-- **v1.25.3**（2026-10-24）修复 — 旧功能全量实测回归：`verify_capture --assemble` 的 set|tuple TypeError 修复（该功能自首个提交起从未可用，实跑 4 段→110.01s 成品）；safe 拒绝归档改报真实原因；实跑覆盖搜索/文件/视频/音频/图集/小说/文件夹/zip/yt-dlp/校验/本地索引/视觉
 
 ## License
 

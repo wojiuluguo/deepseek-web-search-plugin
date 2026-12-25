@@ -1,12 +1,12 @@
-# deepseek-web-search
+# dsh-web-search-plugin
 
 English | **[中文](README.zh-CN.md)**
 
-An [OpenClaw](https://github.com/openclaw) skill that gives DeepSeek real web search **and** an auto-save browser that downloads videos/audio/images/files from any webpage it opens — plus a vision mode for multimodal models (see a page, operate a page).
+A third-party agent skill and Python toolkit in the DSH (DeepSeek Harness) ecosystem. It gives models real web search **and** an auto-save browser that downloads videos/audio/images/files from any webpage it opens — plus a vision mode for multimodal models (see a page, operate a page). The same skill interface is also compatible with OpenClaw-style skill hosts. This is an independent community project, not an official DSH built-in plugin.
 
-> Current version **v1.25.5** (2026-12-25) · Author: user (Douyin ID: 94636651553) · [Changelog](CHANGELOG.md)
+> Current version **v1.25.6** (2026-12-25) · Author: user (Douyin ID: 94636651553) · [Changelog](CHANGELOG.md)
 
-<p align="center"><img src="assets/mascot.png" alt="deepseek-web-search mascot" width="220"></p>
+<p align="center"><img src="assets/mascot.png" alt="dsh-web-search-plugin mascot" width="220"></p>
 
 ## Feature Overview
 
@@ -42,13 +42,13 @@ cd dsh-web-search-plugin
 python install_dependencies.py     # Windows: double-click install_deps.bat
 ```
 
-**One-command AI Agent deployment** (OpenClaw / any agent):
+**Legacy OpenClaw-compatible one-command deployment** (uses the compatibility skill ID `deepseek-web-search`):
 
 ```bash
 git clone --depth 1 https://github.com/wojiuluguo/dsh-web-search-plugin.git ~/.openclaw/workspace/skills/deepseek-web-search && cd ~/.openclaw/workspace/skills/deepseek-web-search && python install_dependencies.py
 ```
 
-`--depth 1` fetches only the latest commit for faster cloning. Verify with `openclaw skills list` — you should see `deepseek-web-search`. The AI-facing entry point is [SKILL.md](SKILL.md).
+`--depth 1` fetches only the latest commit for faster cloning. Verify with `openclaw skills list` — the skill keeps the compatibility ID `deepseek-web-search`. The AI-facing entry point is [SKILL.md](SKILL.md). For DSH, installing the Python toolkit does not itself install a DSH plugin bundle; use the standard clone above for the toolkit and follow your DSH profile's plugin installation process for the wrapper.
 
 ## Quick Usage
 
@@ -66,8 +66,8 @@ python scripts/search_browser.py --query "anything" --brief --json
 python scripts/smart_search.py --query "transformer paper" --json
 
 # Cross-validation (3 engines) / mega search (all engines in parallel)
-python scripts/cross_search.py --query "OpenClaw" --json
-python scripts/cross_search.py --query "OpenClaw" --mega --copies 3 --rounds 2 --json
+python scripts/cross_search.py --query "DeepSeek Harness" --json
+python scripts/cross_search.py --query "DeepSeek Harness" --mega --copies 3 --rounds 2 --json
 
 # Open a webpage and auto-save the video (Douyin/Bilibili etc.)
 python scripts/auto_save_browser.py --url "https://v.douyin.com/xxxx" --json
@@ -98,8 +98,8 @@ python scripts/auto_save_browser.py --url "article or chapter-index page" --medi
 
 # Local search engine: crawl → index → search
 python scripts/own_search.py crawl --url "https://example.com"
-python scripts/own_search.py seed --query "OpenClaw" --max-results 5
-python scripts/own_search.py search --query "OpenClaw" --json
+python scripts/own_search.py seed --query "DeepSeek Harness" --max-results 5
+python scripts/own_search.py search --query "DeepSeek Harness" --json
 
 # Verify captures (real decoded duration + inflation detection)
 python scripts/verify_capture.py --dir "downloads/cache/xxx"
@@ -170,7 +170,7 @@ When set, the corresponding API is preferred, with keyless engines as fallback. 
 
 ```text
 dsh-web-search-plugin/
-├── SKILL.md                 # OpenClaw skill manifest (read by the model)
+├── SKILL.md                 # Agent skill manifest (model-facing; compatibility ID kept in frontmatter)
 ├── README.md                # English docs (this file, default)
 ├── README.zh-CN.md          # Chinese docs
 ├── CHANGELOG.md             # Full changelog (English)
@@ -237,9 +237,9 @@ dsh-web-search-plugin/
 
 > Full history (version timeline + monthly index + all detailed entries) in **[CHANGELOG.md](CHANGELOG.md)** (entries written in Chinese). Recent 3 releases:
 
+- **v1.25.6** (2026-12-25) docs/maintenance — completed the public DSH rename: both README titles, introductions, mascot alt text, directory notes and examples, plus SKILL.md's visible heading and host guidance, now use the DSH (DeepSeek Harness) naming; legacy `deepseek-web-search` IDs stay in package/SKILL metadata for installed-host compatibility; historical skill/01–02 archives unchanged; metadata regression expanded; runtime code unchanged
 - **v1.25.5** (2026-12-25) maintenance/license — License replaced MIT with **MIT + NO CLAUDE (MITNC-1.0)**: everyone except Anthropic, PBC and its affiliates may use/modify/distribute the work, while those excluded parties get no rights, including training or evaluation; package/SKILL/README metadata and license docs synced; new offline metadata regression, suite 12 files all green; runtime code unchanged
 - **v1.25.4** (2026-10-25) fix — BUGS.md S6 synced: Python child processes forced to UTF-8 (`PYTHONIOENCODING`/`PYTHONUTF8`), fixing the intermittent GBK-pipe crash on `\xa0`; shared `child_env()` wired into runner / own_search download / search_and_cache; 9 regression checks, suite 11 files all green
-- **v1.25.3** (2026-10-24) fix — full live regression of legacy features: `verify_capture --assemble` set|tuple TypeError fixed (never worked since the first commit; 4 segments now assemble into a 110.01s verified file); safe-mode rejections report the real cause; live matrix covered search / files / video / audio / galleries / novels / folders / zip / yt-dlp / verify / local index / vision
 
 ## License
 

@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""许可证元数据回归（v1.25.5）——MITNC-1.0 原文、Anthropic 排除条款与文档同步。
+"""许可证与公开品牌元数据回归（v1.25.5 起，v1.25.6 扩充）——MITNC-1.0、Anthropic 排除条款、文档同步。
 
 离线检查，不发网络请求：
   ① 根 LICENSE 与上游冻结的 MITNC-1.0 逐字一致，只替换版权行；
   ② 许可正文保留对 Anthropic, PBC 的明确排除及训练等用途禁令；
   ③ package.json / SKILL.md / 双语 README / 双语 CHANGELOG / ARTICLE / RELEASE 元数据一致。
+  ④ 双语 README 与 SKILL.md 的可见名称使用 DSH；机器兼容标识仍为 deepseek-web-search。
 """
 import hashlib
 import json
@@ -111,6 +112,24 @@ article = (ROOT / "ARTICLE.md").read_text(encoding="utf-8")
 check("ARTICLE.md 协议说明已更新", "MITNC-1.0" in article and "代码在 GitHub,MIT 协议" not in article)
 release = (ROOT / "RELEASE.md").read_text(encoding="utf-8")
 check("RELEASE.md 打包清单含 LICENSE", bool(re.search(r"zip 里应有：.*LICENSE", release)))
+
+print("== ⑤ 公开品牌改为 DSH，机器兼容标识不变 ==")
+brand_markers = {
+    "README.md": ["third-party agent skill", "DSH (DeepSeek Harness) ecosystem", "not an official DSH built-in plugin", "OpenClaw-style skill hosts"],
+    "README.zh-CN.md": ["第三方 Agent 技能", "DSH（DeepSeek Harness）", "不是 DSH 官方内置插件", "OpenClaw 风格的技能宿主"],
+}
+for name, markers in brand_markers.items():
+    text = (ROOT / name).read_text(encoding="utf-8")
+    check(f"{name} 标题使用仓库名 dsh-web-search-plugin", text.startswith("# dsh-web-search-plugin\n"))
+    check(f"{name} 吉祥物替代文本使用新名称", 'alt="dsh-web-search-plugin' in text and 'alt="deepseek-web-search' not in text)
+    check(f"{name} 简介说明第三方 DSH 定位与兼容范围", all(marker in text.split("\n## ", 1)[0] for marker in markers))
+skill_text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+check("SKILL.md 可见标题使用 DSH Web Search", "\n# DSH Web Search（DSH 联网搜索）\n" in skill_text)
+check("SKILL.md 模型入口不再自称 OpenClaw 专属", "让 DeepSeek 在 OpenClaw 中" not in skill_text and "如果 OpenClaw 内置" not in skill_text)
+check("SKILL.md frontmatter 保留兼容技能标识", front.get("name") == "deepseek-web-search", str(front.get("name")))
+check("package.json 保留兼容包名", pkg.get("name") == "deepseek-web-search", str(pkg.get("name")))
+check("package.json 描述标明第三方 DSH 定位", "DSH（DeepSeek Harness）生态的第三方" in pkg.get("description", ""))
+check("package.json 添加 DSH 关键词且保留 OpenClaw 兼容", {"deepseek-harness", "dsh", "dsh-plugin", "openclaw"}.issubset(set(pkg.get("keywords", []))))
 
 print(f"\n== 结果: {passed} pass / {failed} fail ==")
 sys.exit(1 if failed else 0)

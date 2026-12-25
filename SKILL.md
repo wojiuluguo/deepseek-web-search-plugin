@@ -1,16 +1,16 @@
 ---
 name: deepseek-web-search
 description: DeepSeek 联网搜索技能。遇到实时信息、事实核查、新闻、价格、代码报错、未知名词或用户说“搜一下”时，必须使用本技能搜索并附来源。
-version: 1.25.5
+version: 1.25.6
 updated: 2026-12-25
 author: user（抖音号: 94636651553）
 license: LicenseRef-MITNC-1.0
 tags: [web, search, deepseek, 联网, 搜索]
 ---
 
-# DeepSeek Web Search（DeepSeek 联网搜索）
+# DSH Web Search（DSH 联网搜索）
 
-让 DeepSeek 在 OpenClaw 中真正“会用”并“主动用”网络搜索。
+让 AI Agent 在 DSH（DeepSeek Harness）及兼容的技能宿主中真正“会用”并“主动用”网络搜索。
 
 > **网络环境说明**：本工具全部在中国大陆网络环境下开发与测试，未在中国大陆以外的网络环境测试过。如果在海外网络或其他网络环境下出现引擎超时、结果异常等失灵状况，请谅解。后续版本可能会增加对中国大陆以外网络的适配。
 
@@ -194,7 +194,7 @@ python -c "import playwright, yt_dlp; print('依赖OK')"
 
 ## 搜索方法（按优先级）
 
-### 1. 如果 OpenClaw 内置 `web_search` 可用
+### 1. 如果宿主内置 `web_search` 可用
 
 直接调用：
 
@@ -416,7 +416,7 @@ python "{baseDir}/scripts/own_search.py" download --query "..." --safe
 ## 搜索技巧
 
 - 中文问题先用中文搜；如果结果不理想，再翻译成英文搜一遍。
-- 可以组合关键词：`DeepSeek V4 上下文长度`、`OpenClaw web_search provider 配置`。
+- 可以组合关键词：`DeepSeek V4 上下文长度`、`DeepSeek Harness web_search provider 配置`。
 - 一次搜不到就换关键词，不要直接放弃。
 
 ## 搜索增强选项

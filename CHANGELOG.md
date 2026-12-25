@@ -6,7 +6,8 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 ## Version Timeline
 
 ```text
-                     ┌─ Dec ─● v1.25.5  current (2026-12-25)
+                     ┌─ Dec ─● v1.25.6  current (2026-12-25)
+                     ├─ Dec ─● v1.25.5  license: MITNC-1.0
                      ├─ Oct ─● v1.25.4  S6 sync
                      │        ○ v1.25.3  legacy full regression
                      │        ○ v1.25.2  sync verdict + sanitization
@@ -29,6 +30,7 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 ```
 
 ```text
+ v1.25.6 ●━ Dec   DSH public docs + metadata synced · compatibility IDs kept
  v1.25.5 ●━ Dec   MIT → MITNC-1.0 · metadata and docs synced
  v1.25.4 ●━ Oct   BUGS.md S6 synced: child-process UTF-8 env (GBK pipe crash fixed)
  v1.25.3 ●━ Oct   full live regression: --assemble crash fixed (never worked) · safe error fixed
@@ -57,6 +59,7 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 
 | Version | Date | Type | Summary |
 |---|---|---|---|
+| v1.25.6 | 12-25 | Maintenance·Docs | Public docs completed the DSH rename: bilingual README titles/intros/alt text/directory notes/examples and SKILL.md's visible heading/host guidance; package metadata gains DSH description/keywords while legacy `deepseek-web-search` identifiers remain for installed-host compatibility; historical skill/01–02 archives untouched; metadata regression expanded; runtime code unchanged |
 | v1.25.5 | 12-25 | Maintenance·License | License replaced MIT with MIT + NO CLAUDE (MITNC-1.0), explicitly excluding Anthropic and its affiliates; package / SKILL / both READMEs / both CHANGELOGs / ARTICLE / RELEASE checklist synced; new license-metadata regression, suite 12 files all green; runtime code unchanged |
 
 ### October 2026
@@ -105,6 +108,15 @@ Chinese version: [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md). Feature docs: [README
 | v1.12.4 | 08-22 | Fix | Vision session overhaul + 12 critical bug fixes (incl. previously unreleased v1.12.2~3 internal iterations) |
 
 ## Detailed Entries
+
+### v1.25.6 (2026-12-25)
+
+Documentation and branding follow-up to the `dsh-web-search-plugin` repository rename. **Runtime code is unchanged.**
+
+- **Public-facing naming now uses DSH** — Both READMEs use `# dsh-web-search-plugin`, update the mascot alt text and explain that this is a third-party skill/toolkit in the DSH (DeepSeek Harness) ecosystem, compatible with OpenClaw-style skill hosts but not an official DSH built-in plugin. Directory notes and example queries now use DSH naming; the legacy one-command deployment is explicitly labelled as the OpenClaw-compatible path. `SKILL.md` keeps its model-facing `name` and `description` frontmatter; it updates its version, visible heading, introduction, host wording and one example.
+- **Compatibility identifiers deliberately kept** — `package.json` `name`, `SKILL.md` frontmatter `name`, the installed skill's toggle row, and the vision log prefix remain `deepseek-web-search`; renaming those machine IDs would break existing hosts and scripts. Package metadata changes only `description` and adds `deepseek-harness`, `dsh`, and `dsh-plugin` keywords. The installed DSH wrapper is a separate local package and is not modified or bundled by this release.
+- **Historical archives remain verbatim** — `skill/01` and `skill/02` are append-only records, so old repository names and local paths inside those snapshots are intentionally left untouched. The untracked private note `ARTICLE-DSH.md` is also untouched and not included in the release.
+- **Verification** — `tests/test_license_metadata.py` now also checks the public DSH headings and the intentional compatibility IDs, in addition to the existing license assertions; full suite: **12 files all green**. Archive contains tracked files only with byte-identical `LICENSE` and LF line endings.
 
 ### v1.25.5 (2026-12-25)
 
